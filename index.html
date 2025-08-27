@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sci-Fi Messenger</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+      color: #eee;
+      height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #111;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 2px solid #00f0ff44;
+    }
+
+    .sidebar h2 {
+      color: #00f0ff;
+      margin-bottom: 20px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .menu a {
+      color: #aaa;
+      text-decoration: none;
+      margin: 15px 0;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: #00f0ff;
+      transform: translateX(10px);
+    }
+
+    .user-profile {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .user-profile img {
+      width: 80px;
+      border-radius: 50%;
+      border: 2px solid #00f0ff88;
+    }
+
+    .user-profile p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #ccc;
+    }
+
+    /* Chat Area */
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      position: relative;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 10px;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      background: #222;
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      max-width: 60%;
+      box-shadow: 0 0 10px #00f0ff44;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      background: #00f0ff22;
+    }
+
+    /* Chat Input */
+    .chat-input {
+      display: flex;
+      background: #1e1e2f;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #00f0ff44;
+    }
+
+    .chat-input input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .chat-input button {
+      background: #00f0ff;
+      border: none;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-left: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .chat-input button:hover {
+      background: #00aacc;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #00f0ff44;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <h2>SCiChat</h2>
+      <div class="menu">
+        <a href="#">🏠 Home</a>
+        <a href="#">👥 Friends</a>
+        <a href="#">💬 Chats</a>
+        <a href="#">⚙️ Settings</a>
+      </div>
+    </div>
+    <div class="user-profile">
+      <img src="https://i.pravatar.cc/100" alt="User" />
+      <p>John Doe</p>
+    </div>
+  </div>
+
+  <div class="chat-container">
+    <div class="messages" id="messages">
+      <div class="message">Hi there! Welcome to SciChat 🚀</div>
+      <div class="message user">Hello! Looks amazing here!</div>
+    </div>
+
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const messages = document.getElementById("messages");
+
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (text !== "") {
+        const msg = document.createElement("div");
+        msg.classList.add("message", "user");
+        msg.textContent = text;
+        messages.appendChild(msg);
+        chatInput.value = "";
+        messages.scrollTop = messages.scrollHeight;
+      }
+    });
+  </script>
+</body>
+</html>
